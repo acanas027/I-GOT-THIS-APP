@@ -111,7 +111,7 @@ if st.button("Record", type="primary"):
             f"Recorded ${amount:,.0f} "
             + ("against debt." if acct == "debt" else f"into {acct}.")
         )
-        st.cache_data.clear()
+        storage.clear_cache()
 
 bal_df = storage.read("balances")
 if not bal_df.empty:

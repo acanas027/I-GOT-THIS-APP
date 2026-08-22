@@ -59,6 +59,15 @@ Streamlit Cloud has no durable filesystem — anything written to disk is wiped 
 redeploy. The real backend is Google Sheets; local CSV is a development fallback
 chosen automatically when credentials are absent.
 
+### Rate limiting
+
+Google allows 60 read requests per minute per user, and one dashboard render
+touches four tables several times each. Reads therefore go through a cached
+function (45-second TTL) over a spreadsheet handle opened once per session, and
+writes clear that cache. 429s retry with exponential backoff instead of
+surfacing as errors. Net effect: about four API calls per page load rather than
+twenty.
+
 Create `.streamlit/secrets.toml`:
 
 ```toml
@@ -80,7 +89,7 @@ Then share the spreadsheet with `client_email`. Worksheets (`spend`, `daily`,
 ## Vision board images
 
 Drop files into `assets/vision/` named to match the slots and commit them:
-`civic-si.jpg`, `marathon.jpg`, `out-of-kansas.jpg`, `invested.jpg`,
+`civic-si.jpg`, `marathon.jpg`, `grad-school.jpg`, `invested.jpg`,
 `debt-free.jpg`, `ripped.jpg`. They replace the typographic placeholders.
 Repo-committed images survive redeploys, so this needs no backend.
 
@@ -88,7 +97,7 @@ Repo-committed images survive redeploys, so this needs no backend.
 
 ```bash
 pip install -r requirements.txt
-streamlit run streamlit_app.py
+streamlit run Dashboard.py
 ```
 
 Python is pinned to 3.11 in `runtime.txt`.

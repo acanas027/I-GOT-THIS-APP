@@ -5,7 +5,7 @@ import streamlit as st
 from lib import config as cfg
 from lib import finance, habits, storage, training, ui
 
-ui.apply("Board")
+ui.apply("Dashboard")
 
 today = date.today()
 mkey = finance.month_key(today)

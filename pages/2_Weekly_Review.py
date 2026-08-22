@@ -98,7 +98,7 @@ if st.button("Save week", type="primary", width="stretch"):
         "note": note,
     })
     st.success("Week saved.")
-    st.cache_data.clear()
+    storage.clear_cache()
 
 # ------------------------------------------------------------------ history
 ui.eyebrow("Measurement history", "health")

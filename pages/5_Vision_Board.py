@@ -18,7 +18,7 @@ EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 SLOTS = [
     ("civic-si", "Civic Si", "December 2026 · $10,000 · cash"),
     ("marathon", cfg.MARATHON_NAME, f"{cfg.MARATHON_DATE:%B %Y} · age 25"),
-    ("out-of-kansas", "Out of Kansas", "Country undecided. Out is the point."),
+    ("grad-school", "Start graduate school", "Applications, then a seat in the fall."),
     ("invested", "$20,000 invested", "September 2027"),
     ("debt-free", "Zero debt", "December 2026"),
     ("ripped", "75 kg · under 12%", "March 2027"),
@@ -27,7 +27,7 @@ SLOTS = [
 ACCENT_FOR = {
     "civic-si": ui.VISION,
     "marathon": ui.HEALTH,
-    "out-of-kansas": ui.HABIT,
+    "grad-school": ui.HABIT,
     "invested": ui.MONEY,
     "debt-free": ui.MONEY,
     "ripped": ui.HEALTH,

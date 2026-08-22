@@ -82,7 +82,7 @@ if st.button("Save check-in", type="primary", width="stretch"):
     })
 
     st.success("Saved.")
-    st.cache_data.clear()
+    storage.clear_cache()
 
     p = finance.pace(mkey, log_date)
     st.markdown(
